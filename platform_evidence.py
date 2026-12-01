@@ -1,5 +1,6 @@
 """Read the pinned platform inventory and bounded public Actions records."""
 import json
+import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -13,6 +14,9 @@ def projects(query=""):
 def github(path):
     url = "https://api.github.com/" + path
     request = Request(url, headers={"Accept":"application/vnd.github+json", "User-Agent":"LinuxKernelBuilder-MCP"})
+    token = os.environ.get("LKB_GITHUB_TOKEN")
+    if token:
+        request.add_unredirected_header("Authorization", "Bearer " + token)
     with urlopen(request, timeout=15) as response:
         return json.load(response)
 

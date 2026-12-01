@@ -1,6 +1,6 @@
 name: Integration
 on: [pull_request, workflow_dispatch, workflow_call]
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 jobs:
   exercise:
     runs-on: ubuntu-24.04
@@ -13,6 +13,7 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends python3-venv
       - name: Exercise the implementation
+        env: {LKB_GITHUB_TOKEN: '${{ github.token }}'}
         shell: bash
         run: |
           mkdir -p evidence
